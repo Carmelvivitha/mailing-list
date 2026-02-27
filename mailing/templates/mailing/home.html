@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="glass-card" style="margin-bottom: 3rem; text-align: center;">
+    <h1
+        style="font-size: 3rem; font-weight: 800; background: linear-gradient(to right, #6366f1, #a855f7); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+        Welcome to MailPro
+    </h1>
+    <p style="color: var(--text-muted); font-size: 1.25rem; max-width: 600px; margin: 1rem auto;">
+        Your ultimate solution for managing premium mailing campaigns with ease and precision.
+    </p>
+</div>
+
+<div class="stats-grid">
+    <div class="glass-card stat-item">
+        <h3>Total Mailings</h3>
+        <div class="value">{{ total_mailings }}</div>
+    </div>
+    <div class="glass-card stat-item">
+        <h3>Active Mailings</h3>
+        <div class="value">{{ active_mailings }}</div>
+    </div>
+    <div class="glass-card stat-item">
+        <h3>Unique Recipients</h3>
+        <div class="value">{{ unique_recipients }}</div>
+    </div>
+</div>
+
+<div class="glass-card">
+    <h2>Quick Actions</h2>
+    <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+        <a href="{% url 'mailing:mailing_create' %}" class="btn btn-primary">Create New Mailing</a>
+        <a href="{% url 'mailing:recipient_create' %}" class="btn btn-outline">Add Recipient</a>
+        <a href="{% url 'mailing:message_create' %}" class="btn btn-outline">Compose Message</a>
+    </div>
+</div>
+{% endblock %}

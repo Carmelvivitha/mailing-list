@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="glass-card">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <h1>Mailing Campaigns</h1>
+        <a href="{% url 'mailing:mailing_create' %}" class="btn btn-primary">Create Campaign</a>
+    </div>
+
+    <div style="display: grid; grid-gap: 1.5rem;">
+        {% for object in object_list %}
+        <div class="glass-card" style="display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <h3 style="margin: 0;">{{ object.message.subject }}</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.5rem;">
+                    Status: <span
+                        style="color: {% if object.status == 'Запущена' %}var(--accent-success){% elif object.status == 'Завершена' %}var(--text-muted){% else %}var(--primary-color){% endif %}; font-weight: 600;">{{
+                        object.status }}</span> |
+                    Recipients: {{ object.recipients.count }}
+                </p>
+            </div>
+            <div style="display: flex; gap: 1rem;">
+                <a href="{% url 'mailing:mailing_detail' object.pk %}" class="btn btn-outline">View Details</a>
+                <a href="{% url 'mailing:mailing_update' object.pk %}"
+                    style="color: var(--primary-color); align-self: center;">Edit</a>
+            </div>
+        </div>
+        {% empty %}
+        <div style="text-align: center; padding: 2rem; color: var(--text-muted);">
+            No mailing campaigns found.
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

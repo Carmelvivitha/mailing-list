@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="glass-card" style="max-width: 400px; margin: 5rem auto; text-align: center;">
+    <h1>Password Recovery</h1>
+    {% if message %}
+    <div class="alert alert-success" style="margin-top: 2rem;">
+        {{ message }}
+    </div>
+    <a href="{% url 'users:login' %}" class="btn btn-primary" style="margin-top: 1rem; width: 100%;">Return to Login</a>
+    {% else %}
+    <p style="color: var(--text-muted); margin: 1.5rem 0;">Enter your email and we'll send you a new generated password.
+    </p>
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-group">
+            <input type="email" name="email" placeholder="your@email.com" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Send New Password</button>
+    </form>
+    <div style="margin-top: 2rem;">
+        <a href="{% url 'users:login' %}" style="color: var(--primary-color);">Back to Login</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

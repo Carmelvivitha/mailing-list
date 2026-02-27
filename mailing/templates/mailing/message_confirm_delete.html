@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="glass-card" style="max-width: 500px; margin: 0 auto; text-align: center;">
+    <h1>Confirm Deletion</h1>
+    <p style="margin: 2rem 0;">Are you sure you want to delete message: <strong>{{ object.subject }}</strong>?</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-primary" style="background: var(--accent-error);">Yes, delete</button>
+        <a href="{% url 'mailing:message_list' %}" class="btn btn-outline" style="margin-left: 1rem;">Cancel</a>
+    </form>
+</div>
+{% endblock %}

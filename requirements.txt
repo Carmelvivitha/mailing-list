@@ -1,0 +1,6 @@
+django
+django-environ
+psycopg2-binary
+Pillow
+flake8
+python-dotenv
